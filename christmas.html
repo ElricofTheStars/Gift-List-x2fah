@@ -9,15 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Layout: one tidy column, equal-height rows, prices in a fixed right column. Purple with a small red/green holiday accent */
-  --bg:#f8f7fc;
+  /* Layout: one tidy column, equal-height rows, prices in a fixed right column. Christmas red and green on cream */
+  --bg:#fbf6ec;
   --card:#ffffff;
-  --ink:#1f1a2e;
-  --muted:#77708c;
-  --accent:#7c4dff;
-  --line:#e8e4f2;
+  --ink:#2a1a1a;
+  --muted:#7a6a5c;
+  --accent:#c8323c;
+  --line:#eadfcc;
   --red:#c8323c;
-  --green:#1f8a55;
+  --green:#1f7a4a;
   --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --body:"DM Sans",ui-sans-serif,system-ui,sans-serif;
   color-scheme:light;
@@ -25,29 +25,31 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+.snow{font-size:.7em;vertical-align:middle}
+body{background-image:radial-gradient(circle at 12% 8%,#fff 0 2px,transparent 3px),radial-gradient(circle at 88% 14%,#fff 0 2px,transparent 3px),radial-gradient(circle at 70% 4%,#fff 0 1.5px,transparent 2.5px)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
 .wrap{max-width:680px;margin:0 auto;padding:40px 16px 64px;display:flex;flex-direction:column;gap:32px}
 
 header{display:flex;flex-direction:column;gap:10px}
-.badge{align-self:flex-start;font-size:13px;font-weight:700;color:var(--red);background:#fdecee;border-radius:999px;padding:4px 12px}
+.badge{align-self:flex-start;font-size:13px;font-weight:700;color:var(--green);background:#e6f3ea;border-radius:999px;padding:4px 12px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,7vw,44px);line-height:1.05;margin:0;text-wrap:balance}
-.stripe{height:4px;width:96px;border-radius:999px;background:linear-gradient(90deg,var(--red) 0 33%,var(--green) 33% 66%,var(--accent) 66%)}
+.stripe{height:8px;width:160px;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#fff 10px 20px,var(--green) 20px 30px,#fff 30px 40px)}
 
 section{display:flex;flex-direction:column;gap:10px}
-h2{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+h2{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0 0 2px}
 
 .item{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;min-height:76px;padding:14px 16px 14px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
-.item.top::before{background:var(--red)}
+.item.top::before{background:var(--green)}
 .name{font-weight:700;font-size:17px;margin:0}
-.star{color:var(--red);margin-right:4px}
+.star{color:var(--green);margin-right:4px}
 .note{grid-column:1;margin:0;color:var(--muted);font-size:14px}
 .side{grid-column:2;grid-row:1 / span 2;display:flex;align-items:center;gap:12px;min-width:120px;justify-content:flex-end}
 .price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .buy{text-decoration:none;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;background:var(--accent);color:#fff;white-space:nowrap}
 .buy:hover{filter:brightness(1.1)}
 
-.money{padding:18px 20px;border:1.5px solid var(--green);border-radius:14px;background:var(--card);font-family:var(--display);font-weight:700;font-size:20px}
+.money{padding:18px 20px;border:1.5px solid var(--red);border-radius:14px;background:var(--card);font-family:var(--display);font-weight:700;font-size:20px}
 
 @media (max-width:480px){
   .item{grid-template-columns:1fr}
@@ -60,7 +62,7 @@ h2{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06e
 
 <header>
   <span class="badge">🎄 Christmas 2026</span>
-  <h1>Elric's Christmas List</h1>
+  <h1>Elric's Christmas List <span class="snow" aria-hidden="true">❄️</span></h1>
   <div class="stripe" aria-hidden="true"></div>
 </header>
 
